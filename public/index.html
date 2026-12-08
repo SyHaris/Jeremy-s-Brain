@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremy Design Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and exact, a designer's pre-flight check
+   IDEA a Figma review pass: the mockup with red comment pins, next to the reviewer's house rules
+   PICTURE the uploaded mockup itself, pinned with numbered markers that match the fix list
+   COLOUR white ground, brand green field up top, red-pen accent for pins, quiet greys
+   TYPE Outfit for titles, Inter for text
+   LAYOUT green band with upload + options; then mockup left / fixes right; rulebook below. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#13201a,#e5eee9);--mute:light-dark(#5b6b63,#98aaa0);--line:light-dark(#dfe7e2,#25332c);--panel:light-dark(#f4f8f5,#15201b);--g:light-dark(#1d6a43,#2f8a5b);--gdeep:light-dark(#134a2f,#0b2a1b);--pen:#e0402f;--amber:light-dark(#b86a00,#e3a040);--ok:light-dark(#1d6a43,#5cc58c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,textarea,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--gdeep);color:#eef6f1}
+.top h1{font-size:clamp(32px,5vw,48px);color:#fff}
+.lede{max-width:62ch;margin:10px 0 24px;color:#cfe3d7}
+.deck{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.deck{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed #7fb59a;border-radius:14px;background:#ffffff10;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:10px;transition:background .2s}
+.drop.over{background:#ffffff26}
+.drop strong{font-family:Outfit,sans-serif;font-size:22px;color:#fff}
+.drop small{color:#bcd6c6;font-size:14px}
+.pick{background:#fff;color:#134a2f;border:0;border-radius:10px;padding:11px 18px;font-weight:600;min-height:44px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:center}
+.thumbs span{display:flex;align-items:center;gap:6px;background:#ffffff1f;border-radius:8px;padding:4px 6px 4px 4px;font-size:13px;color:#e4f0e9}
+.thumbs img{width:34px;height:34px;object-fit:cover;object-position:top;border-radius:5px}
+.thumbs button{background:none;border:0;color:#fff;width:28px;height:28px;font-size:18px;line-height:1}
+.opts{display:grid;gap:12px;align-content:start}
+.opts label{display:block;font-size:14px;font-weight:600;color:#dcebe2;margin-bottom:4px}
+.opts select,.opts textarea{width:100%;background:#fff;color:#13201a;border:1px solid #b8d2c3;border-radius:10px;padding:10px 12px}
+.opts textarea{min-height:92px;resize:vertical}
+.go{background:var(--pen);color:#fff;border:0;border-radius:10px;padding:14px 20px;font-weight:600;font-size:17px;min-height:50px}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:13px;color:#b5cfc0;margin:0}
+.row{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+.row input{flex:1 1 200px;background:#fff;color:#13201a;border:1px solid #b8d2c3;border-radius:10px;padding:10px 12px;min-height:44px}
+.row .pick{flex:none}
+.or{font-size:13px;color:#bcd6c6;margin:4px 0 0}
+.mini{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:9px 14px;min-height:44px;font-weight:500;flex:none}
+.note{font-size:13px;color:#cfe3d7;margin:4px 0 0;min-height:1em}
+.note.bad{color:#ffb4a8}
+.codebar{max-width:520px;margin:-8px 0 22px;padding:14px;border-radius:12px;background:#ffffff14}
+.codebar label{display:block;font-size:14px;font-weight:600;color:#dcebe2;margin-bottom:6px}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>Jeremy Design Check</h1>
+  <p class="lede">Upload a mockup before it goes to Jeremy. The checker reviews it against every standard he has set in the LWN Figma comments, pins each miss on the design, and tells you how to fix it.</p>
+  <form class="codebar" id="codebar" hidden><label for="code">Team access code</label><div class="row"><input id="code" type="password" autocomplete="off" placeholder="Ask your team lead for the code"><button class="pick" type="submit">Save</button></div></form>
+  <div class="deck">
+   <div class="drop" id="drop">
+    <strong>Drop mockup screenshots here</strong>
+    <small>PNG, JPG or WebP. Export full-length frames from Figma at 1x; long pages are sliced automatically.</small>
+    <button class="pick" id="pickBtn" type="button">Choose files</button>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+    <p class="or">or pull a frame straight from Figma</p>
+    <div class="row"><input id="figUrl" type="url" placeholder="Paste a Figma frame link (with node-id)" aria-label="Figma frame link"><button class="pick" id="figBtn" type="button">Fetch frame</button></div>
+    <p class="note" id="figNote"></p>
+    <div class="thumbs" id="thumbs"></div>
+   </div>
+   <form class="opts" id="opts">
+    <div><label for="ptype">Page type</label>
+     <select id="ptype">
+      <option value="sales">Sales page (alternating section backgrounds OK)</option>
+      <option value="vsl">VSL page</option>
+      <option value="optin">Opt-in / lead page</option>
+      <option value="order">Order form / checkout</option>
+      <option value="other">Other marketing page</option>
+     </select></div>
+    <div><label for="doc">Jeremy's copy doc (optional, but makes layout checks exact)</label>
+     <div class="row" style="margin-bottom:8px"><input id="gdoc" type="url" placeholder="Google Doc or Drive PDF link (shared: anyone with the link)" aria-label="Google Doc link"><button class="mini" id="gdocBtn" type="button">Import</button><button class="mini" id="pdfBtn" type="button">Upload PDF</button><input type="file" id="pdf" accept="application/pdf,.pdf,.txt,.md" hidden></div>
+     <textarea id="doc" placeholder="Import above, or paste the copy here: section order, headlines and body copy."></textarea>
+     <p class="note" id="docNote"></p></div>
+    <button class="go" id="go" type="submit" disabled>Check against Jeremy's standards</button>
+    <p class="hint" id="status">Add at least one image to start.</p>
+   </form>
+  </div>
+ </div>
+</header>
+
+<style>
+.res{display:none}
+.res.on{display:block}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+@media(max-width:600px){.verdict{grid-template-columns:auto minmax(0,1fr)}.verdict .acts{grid-column:1/-1}}
+.score{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 34px Outfit,sans-serif;border:6px solid var(--g)}
+.score.minor{border-color:var(--amber)}.score.major{border-color:var(--pen)}
+.verdict h2{font-size:clamp(24px,3vw,32px)}
+.verdict p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:500}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.shots{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px;display:grid;gap:10px}
+@media(max-width:900px){.shots{position:static;max-height:70vh}}
+.shot{position:relative}
+.shot img{display:block;width:100%;border-radius:6px}
+.shot b{position:absolute;left:6px;top:6px;background:#000b;color:#fff;font-size:12px;padding:2px 7px;border-radius:5px;font-weight:500}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50% 50% 50% 2px;background:var(--pen);color:#fff;font:600 13px Inter,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px #0005;cursor:pointer;padding:0}
+.pin.should{background:var(--amber)}.pin.consider{background:#5b6b63}
+.pin.hot{transform:scale(1.35);z-index:2}
+.list h3{font-size:20px;margin:0 0 10px}
+.issue{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.issue.hot{background:color-mix(in srgb,var(--pen) 7%,transparent)}
+.issue .n{width:30px;height:30px;border-radius:50%;background:var(--pen);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.issue.should .n{background:var(--amber)}.issue.consider .n{background:#5b6b63}
+.issue .meta{font-size:13px;color:var(--mute)}
+.issue p{margin:4px 0 0}
+.issue .fix{margin-top:6px;padding-left:10px;border-left:3px solid var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;min-height:36px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.good{margin-top:22px;padding:16px 18px;border-radius:12px;background:var(--panel)}
+.good h3{font-size:18px;margin-bottom:6px}
+.good ul{margin:0;padding-left:20px}
+.err{color:var(--pen);font-weight:500}
+.fallback{display:none;margin-top:16px;padding:16px;border-radius:12px;background:#ffffff14;color:#e4f0e9}
+.fallback.on{display:block}
+</style>
+<main>
+<section class="band res" id="res" aria-live="polite">
+ <div class="wrap">
+  <div class="verdict">
+   <div class="score" id="score">–</div>
+   <div><h2 id="vTitle">Reviewing…</h2><p id="vSum"></p></div>
+   <div class="acts"><button class="ghost" id="copyFix" type="button">Copy fix list</button><button class="ghost" id="rerun" type="button">Run again</button></div>
+  </div>
+  <div class="split">
+   <div class="shots" id="shots"></div>
+   <div class="list">
+    <h3 id="lTitle">Fixes before Jeremy sees it</h3>
+    <div class="chips" id="chips"></div>
+    <div id="issues"></div>
+    <div class="good" id="good"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rules{border-top:1px solid var(--line)}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:20px}
+@media(max-width:760px){.rhead{grid-template-columns:minmax(0,1fr)}}
+.rhead h2{font-size:clamp(28px,3.4vw,40px)}
+.rhead p{margin:0;color:var(--mute)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px 28px}
+.cat h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--g);margin-bottom:4px}
+.rule{padding:10px 0;border-bottom:1px solid var(--line)}
+.rule .id{font-size:12px;font-weight:600;color:var(--g);margin-right:6px}
+.rule .sev{font-size:12px;color:var(--mute)}
+.rule q{display:block;font-size:14px;color:var(--mute);margin-top:4px;quotes:"“" "”"}
+.loved{margin-top:26px;padding:18px;border-radius:12px;background:var(--panel)}
+.loved h3{font-size:19px;margin-bottom:6px}
+.loved ul{margin:0;padding-left:20px}
+.custom{margin-top:26px}
+.custom label{font-weight:600;display:block;margin-bottom:6px}
+.custom textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.custom small{color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:26px}
+</style>
+<section class="band rules">
+ <div class="wrap">
+  <div class="rhead">
+   <h2>Jeremy's standards, from his Figma comments</h2>
+   <p>Distilled from his 60+ comments on the LWN file (Nov 10 – Dec 4, 2026). Each rule shows the comment it came from. The checker tests every one of these.</p>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="loved"><h3>What he has praised (keep doing this)</h3><ul id="loved"></ul></div>
+  <div class="custom">
+   <label for="custom">Your own extra rules</label>
+   <textarea id="custom" placeholder="One per line, e.g. Brand green is #1D6A43. Use the approved CTA button style."></textarea>
+   <small>Saved in this browser and sent with every check. Rules for everyone live in lib/rules.js.</small>
+  </div>
+  <p class="src">Several of Jeremy's comments say "follow the doc". Import his copy doc above so the layout and wording checks are exact.</p>
+ </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const SEV={must:"Must fix",should:"Should fix",consider:"Worth a look"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let RULES=[],files=[],parts=[],last=null,filter="all",busy=false;
+
+// ---------- server calls ----------
+async function api(path,opts={}){
+ const headers={...(opts.headers||{})};const code=store.get("jc-code");if(code)headers["x-access-code"]=code;
+ let r;try{r=await fetch(path,{...opts,headers})}catch(e){throw new Error("Couldn't reach the server. Check your connection.")}
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&j.need_code){$("codebar").hidden=false;$("code").focus();throw new Error(j.error)}
+ if(!r.ok)throw Object.assign(new Error(j.error||`Server error ${r.status}`),{status:r.status});
+ return j;
+}
+$("codebar").addEventListener("submit",e=>{e.preventDefault();store.set("jc-code",$("code").value.trim());$("codebar").hidden=true;$("status").textContent="Code saved. Run the check again."});
+
+// ---------- rulebook ----------
+(async()=>{
+ try{
+  const d=await api("/api/rules");RULES=d.rules;
+  const cats=[...new Set(RULES.map(r=>r.c))];
+  $("cats").innerHTML=cats.map(c=>`<div class="cat"><h3>${esc(c)}</h3>${RULES.filter(r=>r.c===c).map(r=>`<div class="rule"><span class="id">${esc(r.id)}</span>${esc(r.r)} <span class="sev">· ${SEV[r.s]}</span><q>${esc(r.q)}</q></div>`).join("")}</div>`).join("");
+  $("loved").innerHTML=d.loved.map(x=>`<li>${esc(x)}</li>`).join("");
+  if(d.needCode&&!store.get("jc-code"))$("codebar").hidden=false;
+  if(!d.figma){$("figUrl").disabled=true;$("figBtn").disabled=true;$("figNote").textContent="Figma links aren't set up on this server yet."}
+ }catch(e){$("cats").textContent="Couldn't load the rules: "+e.message}
+})();
+$("custom").value=store.get("jc-custom");$("doc").value=store.get("jc-doc");
+$("custom").addEventListener("input",e=>store.set("jc-custom",e.target.value));
+$("doc").addEventListener("input",e=>store.set("jc-doc",e.target.value));
+
+// ---------- images ----------
+const MAXW=1100,SLICE=1800;
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(`Couldn't open ${f.name}`));i.src=u})}
+async function slice(){
+ parts=[];
+ for(const f of files){
+  const i=await loadImg(f);const sc=Math.min(1,MAXW/i.naturalWidth);const W=Math.round(i.naturalWidth*sc),H=Math.round(i.naturalHeight*sc);
+  const n=Math.max(1,Math.ceil(H/SLICE));
+  for(let k=0;k<n;k++){
+   const h=Math.min(SLICE,H-k*SLICE);const cv=document.createElement("canvas");cv.width=W;cv.height=h;
+   const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,W,h);cx.drawImage(i,0,-k*SLICE,W,H);
+   const url=cv.toDataURL("image/jpeg",.8);
+   parts.push({file:f.name,k,n,url,data:url.slice(url.indexOf(",")+1)});
+  }
+ }
+}
+function showThumbs(){
+ $("thumbs").innerHTML=files.map((f,i)=>`<span><img alt="" src="${URL.createObjectURL(f)}">${esc(f.name.slice(0,22))}<button type="button" data-x="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join("");
+ $("go").disabled=!files.length||busy;
+ $("status").textContent=files.length?`${files.length} image${files.length>1?"s":""} ready.`:"Add at least one image to start.";
+}
+function addFiles(list){for(const f of list)if(/^image\/(png|jpeg|webp)$/.test(f.type))files.push(f);showThumbs()}
+$("pickBtn").onclick=()=>$("file").click();
+$("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+$("thumbs").onclick=e=>{const x=e.target.dataset.x;if(x!=null){files.splice(+x,1);showThumbs()}};
+const dz=$("drop");
+["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("over")}));
+["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("over")}));
+dz.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+document.addEventListener("paste",e=>{const it=[...(e.clipboardData?.files||[])];if(it.length)addFiles(it)});
+function b64blob(b,type){const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type})}
+
+// ---------- Figma link ----------
+$("figBtn").onclick=async()=>{
+ const n=$("figNote"),b=$("figBtn"),url=$("figUrl").value.trim();n.className="note";
+ if(!/figma\.com\//.test(url)){n.className="note bad";n.textContent="Paste a Figma frame link.";return}
+ b.disabled=true;
+ try{
+  n.textContent="Rendering the frame in Figma…";const got=[];let from=0,name="figma",total=1;
+  while(from!==null){
+   const d=await api(`/api/figma?url=${encodeURIComponent(url)}&from=${from}`);
+   name=d.name;total=d.total;got.push(...d.slices);from=d.next;
+   n.textContent=`Downloading the frame… ${got.length} of ${total} parts`;
+  }
+  const base=String(name).replace(/[^\w-]+/g,"-").slice(0,40)||"figma";
+  addFiles(got.map((s,i)=>new File([b64blob(s,"image/jpeg")],total>1?`${base}-${String(i+1).padStart(2,"0")}.jpg`:`${base}.jpg`,{type:"image/jpeg"})));
+  n.textContent=`Added "${name}" (${total} part${total>1?"s":""}).`;$("figUrl").value="";
+ }catch(e){n.className="note bad";n.textContent=e.message}
+ finally{b.disabled=false}
+};
+
+// ---------- Jeremy's copy doc ----------
+function setDoc(t,src){t=String(t||"").replace(/\r/g,"").replace(/\n{3,}/g,"\n\n").trim();$("doc").value=t;store.set("jc-doc",t);$("docNote").className="note";$("docNote").textContent=`Imported ${t.split(/\s+/).length.toLocaleString()} words from ${src}.${t.length>24000?" Only the first ~4,000 words are sent with each check.":""}`}
+async function pdfText(bytes,progress){
+ const lib=window.pdfjsLib;if(!lib)throw new Error("The PDF reader didn't load. Reload the page and try again.");
+ lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ const pdf=await lib.getDocument({data:bytes}).promise;const out=[];
+ for(let p=1;p<=pdf.numPages;p++){const c=await (await pdf.getPage(p)).getTextContent();let line="",y=null;const ls=[];for(const it of c.items){const yy=it.transform?.[5];if(y!==null&&Math.abs(yy-y)>2){ls.push(line);line=""}line+=it.str;y=yy;if(it.hasEOL){ls.push(line);line="";y=null}}ls.push(line);out.push(ls.join("\n"));progress(p,pdf.numPages)}
+ const t=out.join("\n\n");if(t.trim().length<20)throw new Error("No text found. It may be a scanned PDF; paste the copy instead.");return t;
+}
+$("gdocBtn").onclick=async()=>{
+ const n=$("docNote"),u=$("gdoc").value.trim();n.className="note";
+ if(!/google\.com\//.test(u)){n.className="note bad";n.textContent="Paste a Google Docs or Google Drive link.";return}
+ $("gdocBtn").disabled=true;n.textContent="Importing from Google…";
+ try{
+  const d=await api(`/api/doc?url=${encodeURIComponent(u)}`);
+  if(d.pdf){const bin=atob(d.pdf),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);setDoc(await pdfText(b,(p,t)=>n.textContent=`Reading the PDF… page ${p} of ${t}`),"Google Drive")}
+  else setDoc(d.text,"Google Docs");
+  $("gdoc").value="";
+ }catch(e){n.className="note bad";n.textContent=e.message}
+ finally{$("gdocBtn").disabled=false}
+};
+$("pdfBtn").onclick=()=>$("pdf").click();
+$("pdf").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;const n=$("docNote");n.className="note";
+ try{
+  if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){setDoc(await f.text(),f.name);return}
+  n.textContent="Reading the PDF…";
+  setDoc(await pdfText(new Uint8Array(await f.arrayBuffer()),(p,t)=>n.textContent=`Reading the PDF… page ${p} of ${t}`),f.name);
+ }catch(err){n.className="note bad";n.textContent=err.message}
+};
+
+// ---------- review ----------
+function parse(t){
+ t=String(t||"").replace(/```(?:json)?/gi,"");
+ const a=t.indexOf("{"),b=t.lastIndexOf("}");
+ if(a<0||b<a){const e=new Error("The reviewer replied without a result.");e.kind="parse";throw e}
+ let s=t.slice(a,b+1);
+ try{return JSON.parse(s)}catch(e){s=s.replace(/,\s*([}\]])/g,"$1").replace(/[“”]/g,'"');try{return JSON.parse(s)}catch(e2){const e3=new Error("The reviewer's result wasn't valid JSON.");e3.kind="parse";throw e3}}
+}
+async function ask(idx,bi,bn,tries){
+ $("status").textContent=`Reviewing batch ${bi} of ${bn}…`;
+ const d=await api("/api/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
+  pageType:$("ptype").value,doc:$("doc").value,custom:$("custom").value,
+  batch:{index:bi,count:bn,total:parts.length},
+  images:idx.map(i=>({n:i+1,label:`"${parts[i].file}", part ${parts[i].k+1} of ${parts[i].n}`,type:"image/jpeg",data:parts[i].data}))})});
+ try{return parse(d.text)}catch(pe){if(tries>0)return ask(idx,bi,bn,tries-1);if(d.truncated)pe.message="The review was too long and got cut off.";throw pe}
+}
+function merge(rs,failed){
+ const ok=rs.filter(Boolean),rank={ready:0,minor:1,major:2};
+ const v=ok.reduce((m,r)=>rank[r.verdict]>rank[m]?r.verdict:m,"ready");
+ const sc=ok.length?Math.round(Math.min(...ok.map(r=>+r.score||0))*0.5+ok.reduce((t,r)=>t+(+r.score||0),0)/ok.length*0.5):0;
+ const uniq=a=>[...new Set(a)];
+ return{verdict:failed.length&&v==="ready"?"minor":v,score:sc,summary:ok.map(r=>r.summary).filter(Boolean).join(" ").slice(0,600),
+  issues:ok.flatMap(r=>r.issues||[]).sort((x,y)=>(+x.part||0)-(+y.part||0)),
+  strengths:uniq(ok.flatMap(r=>r.strengths||[])).slice(0,8),
+  unsure:[...failed.map(f=>`Images ${f} couldn't be reviewed. Run again to retry them.`),...uniq(ok.flatMap(r=>r.unsure||[]))].slice(0,10)};
+}
+$("opts").addEventListener("submit",e=>{e.preventDefault();run()});
+$("rerun").onclick=()=>run();
+async function run(){
+ if(busy||!files.length)return;busy=true;$("go").disabled=true;
+ $("status").textContent="Preparing images…";
+ try{
+  await slice();
+  const per=4,MAXB=8,LIMIT=3_200_000;
+  if(parts.length>per*MAXB){parts=parts.slice(0,per*MAXB)}
+  const batches=[];let cur=[],size=0;
+  parts.forEach((p,i)=>{if(cur.length&&(cur.length===per||size+p.data.length>LIMIT)){batches.push(cur);cur=[];size=0}cur.push(i);size+=p.data.length});
+  if(cur.length)batches.push(cur);
+  $("res").classList.add("on");$("vTitle").textContent="Reviewing against Jeremy's standards…";$("vSum").textContent=batches.length>1?`The page is split into ${batches.length} batches; results fill in as each one finishes.`:"This usually takes under a minute.";$("score").textContent="…";$("score").className="score";$("issues").innerHTML="";$("good").innerHTML="";$("chips").innerHTML="";$("lTitle").textContent="Fixes before Jeremy sees it";
+  drawShots([]);$("res").scrollIntoView({behavior:"smooth"});
+  const rs=[],failed=[];let lastErr=null;
+  for(const [k,idx] of batches.entries()){
+   try{rs.push(await ask(idx,k+1,batches.length,1))}
+   catch(e){if(e.status===401||e.status===429||e.status===500)throw e;lastErr=e;rs.push(null);failed.push(`${idx[0]+1}-${idx[idx.length-1]+1}`)}
+   if(rs.some(Boolean)){last=merge(rs,failed);render();if(k<batches.length-1)$("vTitle").textContent=`Reviewing… ${k+1} of ${batches.length} batches done`}
+  }
+  if(!rs.some(Boolean))throw lastErr||new Error("No batch could be reviewed");
+  $("status").textContent=failed.length?`Done, but ${failed.length} batch${failed.length>1?"es":""} failed. Run again to retry.`:"Review done. Fix, re-export and run again.";
+ }catch(err){
+  $("res").classList.add("on");
+  $("vTitle").innerHTML=`<span class="err">${esc(err.kind==="parse"?"The review didn't come back in a usable form. Run it again.":"The check couldn't finish.")}</span>`;
+  $("vSum").textContent="Details: "+(err.message||String(err));$("score").textContent="!";$("score").className="score major";$("status").textContent="";
+ }finally{busy=false;$("go").disabled=!files.length}
+}
+function drawShots(iss){
+ $("shots").innerHTML=parts.map((p,i)=>`<div class="shot"><img alt="Mockup part ${i+1}" src="${p.url}"><b>${i+1} · ${esc(p.file.slice(0,24))}${p.n>1?` (${p.k+1}/${p.n})`:""}</b>${iss.filter(x=>x._p===i+1).map(x=>`<button type="button" class="pin ${x.severity}" data-i="${x._n}" style="left:${x._x}%;top:${x._y}%" aria-label="Issue ${x._n}">${x._n}</button>`).join("")}</div>`).join("");
+}
+function render(){
+ const d=last,iss=(d.issues||[]).map((x,i)=>({...x,severity:SEV[x.severity]?x.severity:"should",_n:i+1,_p:Math.min(Math.max(1,+x.part||1),parts.length),_x:Math.min(96,Math.max(4,+x.x||50)),_y:Math.min(97,Math.max(3,+x.y||50))}));
+ const v=["ready","minor","major"].includes(d.verdict)?d.verdict:"minor";
+ $("score").textContent=Math.round(+d.score||0);$("score").className="score "+v;
+ $("vTitle").textContent={ready:"Ready for Jeremy",minor:"Close, a few fixes first",major:"Not ready for Jeremy yet"}[v];
+ $("vSum").textContent=d.summary||"";
+ const cnt=k=>iss.filter(x=>x.severity===k).length;
+ $("lTitle").textContent=iss.length?`${iss.length} fix${iss.length>1?"es":""} before Jeremy sees it`:"No issues found";
+ $("chips").innerHTML=[["all",`All ${iss.length}`],["must",`Must fix ${cnt("must")}`],["should",`Should fix ${cnt("should")}`],["consider",`Worth a look ${cnt("consider")}`]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join("");
+ const shown=iss.filter(x=>filter==="all"||x.severity===filter);
+ drawShots(shown);
+ const rmap=Object.fromEntries(RULES.map(r=>[r.id,r.r]));
+ $("issues").innerHTML=shown.map(x=>`<div class="issue ${x.severity}" data-i="${x._n}" tabindex="0"><span class="n">${x._n}</span><div><div class="meta">${esc(SEV[x.severity])} · ${esc(x.rule)} · ${esc(x.where)} · image ${x._p}</div><p><strong>${esc(x.problem)}</strong></p><p class="fix">${esc(x.fix)}</p>${rmap[x.rule]?`<div class="meta" style="margin-top:4px">Rule: ${esc(rmap[x.rule])}</div>`:""}</div></div>`).join("");
+ const g=d.strengths||[],u=d.unsure||[];
+ $("good").innerHTML=(g.length?`<h3>What Jeremy will like</h3><ul>${g.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:"")+(u.length?`<h3 style="margin-top:12px">Check these yourself</h3><ul>${u.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:"");
+ $("good").style.display=g.length||u.length?"block":"none";
+ window._iss=iss;
+}
+$("chips").onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;render()}};
+function hot(n,from){document.querySelectorAll(".hot").forEach(x=>x.classList.remove("hot"));document.querySelectorAll(`[data-i="${n}"]`).forEach(x=>{x.classList.add("hot");if(x.classList.contains(from))x.scrollIntoView({behavior:"smooth",block:"center"})})}
+$("issues").addEventListener("click",e=>{const it=e.target.closest(".issue");if(it)hot(it.dataset.i,"pin")});
+$("issues").addEventListener("keydown",e=>{if(e.key==="Enter"){const it=e.target.closest(".issue");if(it)hot(it.dataset.i,"pin")}});
+$("shots").addEventListener("click",e=>{const p=e.target.closest(".pin");if(p)hot(p.dataset.i,"issue")});
+$("copyFix").onclick=async e=>{if(!window._iss)return;const t=`Pre-check vs Jeremy's standards (${last.score}/100)\n\n`+window._iss.map(x=>`${x._n}. [${SEV[x.severity]}] ${x.where}: ${x.problem}\n   Fix: ${x.fix} (${x.rule})`).join("\n");try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch(err){e.target.textContent="Copy blocked"}setTimeout(()=>e.target.textContent="Copy fix list",1800)};
+showThumbs();
+}
+</script>
+</body>
+</html>

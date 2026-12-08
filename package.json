@@ -1,0 +1,13 @@
+{
+  "name": "jeremy-design-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks LWN mockups against Jeremy's design standards before review.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

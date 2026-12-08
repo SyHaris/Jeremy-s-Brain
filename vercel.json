@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/review.js": { "maxDuration": 120 },
+    "api/figma.js": { "maxDuration": 60, "memory": 1024 },
+    "api/doc.js": { "maxDuration": 30 }
+  }
+}
